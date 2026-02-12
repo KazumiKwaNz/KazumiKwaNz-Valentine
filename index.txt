@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>💖 For My Valentine 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Itim&family=Pacifico&display=swap" rel="stylesheet">
+
+<style>
+
+*{box-sizing:border-box;}
+
+body{
+  margin:0;
+  font-family:'Itim',cursive;
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  min-height:100vh;
+  color:white;
+  text-align:center;
+  overflow-x:hidden;
+}
+
+/* Header */
+
+header{
+  padding:50px 20px;
+  background:rgba(255,255,255,0.15);
+  backdrop-filter:blur(8px);
+}
+
+header h1{
+  font-family:'Pacifico',cursive;
+  font-size:2.5rem;
+}
+
+/* Container */
+
+.container{
+  max-width:900px;
+  margin:auto;
+  padding:20px;
+  position:relative;
+  z-index:2;
+}
+
+/* Card */
+
+.card{
+  background:rgba(255,255,255,0.2);
+  border-radius:25px;
+  padding:25px;
+  margin:25px 0;
+  box-shadow:0 10px 25px rgba(0,0,0,0.25);
+}
+
+.card h2{
+  font-family:'Pacifico',cursive;
+}
+
+/* Button */
+
+button{
+  background:#ff4b6e;
+  border:none;
+  padding:12px 25px;
+  border-radius:25px;
+  color:white;
+  font-size:1rem;
+  margin:5px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+button:hover{
+  background:#ff1f4b;
+  transform:scale(1.05);
+}
+
+/* Gallery */
+
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(120px,1fr));
+  gap:12px;
+  margin-top:15px;
+}
+
+.gallery img{
+  width:100%;
+  height:140px;
+  object-fit:cover;
+  border-radius:15px;
+  cursor:pointer;
+  transition:.3s;
+}
+
+.gallery img:hover{
+  transform:scale(1.05);
+}
+
+/* Counter */
+
+.counter{
+  font-size:1.3rem;
+}
+
+/* Hearts */
+
+.heart{
+  position:fixed;
+  top:-10px;
+  color:#ff3f6c;
+  animation:fall linear infinite;
+  z-index:1;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh) rotate(360deg);
+    opacity:0;
+  }
+}
+
+/* Footer */
+
+footer{
+  background:rgba(0,0,0,0.15);
+  padding:15px;
+}
+
+/* Music Bar */
+
+input[type=range]{
+  accent-color:#ff4b6e;
+}
+
+/* Lightbox */
+
+.lightbox{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,.9);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+}
+
+.lightbox img{
+  max-width:95%;
+  max-height:90%;
+  border-radius:15px;
+}
+
+.lightbox span{
+  position:absolute;
+  top:20px;
+  right:25px;
+  font-size:40px;
+  cursor:pointer;
+  color:white;
+}
+
+/* Nav */
+
+.nav{
+  position:absolute;
+  top:50%;
+  font-size:45px;
+  color:white;
+  cursor:pointer;
+  user-select:none;
+}
+
+.prev{ left:20px; }
+.next{ right:20px; }
+
+</style>
+</head>
+<body>
+
+<!-- Music -->
+<audio id="bgm">
+  <source src="music.mp3">
+</audio>
+
+<header>
+  <h1>💖 HAPPY VALENTINE DAY 💖</h1>
+  <p>ถึงคนพิเศษของเค้า 💕</p>
+</header>
+
+<div class="container">
+
+<!-- Music Player -->
+<div class="card">
+
+<h2>🎵 เพลงของเรา</h2>
+
+<button onclick="toggleMusic()" id="playBtn">▶️ PLAY</button>
+
+<div style="margin-top:15px">
+
+<span id="currentTime">0:00</span>
+
+<input type="range" id="progress" min="0" max="100" value="0" style="width:60%">
+
+<span id="duration">0:00</span>
+
+</div>
+
+</div>
+
+<!-- Message -->
+<div class="card">
+
+<h2>💌 ข้อความจากใจ</h2>
+
+<p id="message">รักเธอที่สุด 💗</p>
+
+<button onclick="changeMessage()">RANDOM 💝</button>
+
+</div>
+
+<!-- Counter -->
+<div class="card">
+
+<h2>📅 เราคบกันมาแล้ว</h2>
+
+<div class="counter" id="counter"></div>
+
+</div>
+
+<!-- Gallery -->
+<div class="card">
+
+<h2>📸 ความทรงจำ</h2>
+
+<div class="gallery">
+
+<img src="img1.jpg" onclick="openLightbox(this.src)">
+<img src="img2.jpg" onclick="openLightbox(this.src)">
+<img src="img3.jpg" onclick="openLightbox(this.src)">
+<img src="img4.jpg" onclick="openLightbox(this.src)">
+<img src="img5.jpg" onclick="openLightbox(this.src)">
+<img src="img6.jpg" onclick="openLightbox(this.src)">
+<img src="img7.jpg" onclick="openLightbox(this.src)">
+<img src="img8.jpg" onclick="openLightbox(this.src)">
+<img src="img9.jpg" onclick="openLightbox(this.src)">
+<img src="img10.jpg" onclick="openLightbox(this.src)">
+
+</div>
+
+</div>
+
+</div>
+
+<footer>
+Made with ❤️
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+
+<span class="nav prev" onclick="prevImg()">❮</span>
+<span class="nav next" onclick="nextImg()">❯</span>
+
+<span onclick="closeLightbox()">×</span>
+
+<img id="lightboxImg">
+
+</div>
+
+<script>
+
+/* Music */
+
+const bgm = document.getElementById("bgm");
+const playBtn = document.getElementById("playBtn");
+const progress = document.getElementById("progress");
+
+let isPlaying=false;
+
+function toggleMusic(){
+
+  if(isPlaying){
+    bgm.pause();
+    playBtn.innerText="▶️ PLAY";
+  }else{
+    bgm.play();
+    playBtn.innerText="⏸️ STOP";
+  }
+
+  isPlaying=!isPlaying;
+}
+
+bgm.addEventListener("timeupdate",()=>{
+
+  if(bgm.duration){
+    progress.value=(bgm.currentTime/bgm.duration)*100;
+  }
+
+});
+
+progress.addEventListener("input",()=>{
+  bgm.currentTime=(progress.value/100)*bgm.duration;
+});
+
+
+/* Message */
+
+const messages=[
+"เค้ารักเธอ 💖",
+"ขอบคุณที่อยู่ด้วยกัน 🥰",
+"คิดถึงทุกวัน 💕",
+"เธอคือทุกอย่าง ❤️"
+];
+
+function changeMessage(){
+
+  message.innerText=
+  messages[Math.floor(Math.random()*messages.length)];
+
+}
+
+
+/* Counter */
+
+const startDate=new Date("2025-05-14");
+
+function updateCounter(){
+
+  const diff=new Date()-startDate;
+
+  const d=Math.floor(diff/86400000);
+
+  counter.innerText=`💞 ${d} วัน`;
+
+}
+
+setInterval(updateCounter,1000);
+updateCounter();
+
+
+/* Hearts */
+
+function heart(){
+
+const h=document.createElement("div");
+h.className="heart";
+h.innerText="❤️";
+
+h.style.left=Math.random()*100+"vw";
+h.style.fontSize=15+Math.random()*25+"px";
+h.style.animationDuration=3+Math.random()*5+"s";
+
+document.body.appendChild(h);
+
+setTimeout(()=>h.remove(),7000);
+
+}
+
+setInterval(heart,400);
+
+
+/* Lightbox */
+
+const lightbox=document.getElementById("lightbox");
+const lightboxImg=document.getElementById("lightboxImg");
+const galleryImgs=document.querySelectorAll(".gallery img");
+
+let currentIndex=0;
+
+function openLightbox(src){
+
+  galleryImgs.forEach((img,i)=>{
+    if(img.src===src) currentIndex=i;
+  });
+
+  lightbox.style.display="flex";
+  lightboxImg.src=src;
+
+}
+
+function closeLightbox(){
+  lightbox.style.display="none";
+}
+
+function nextImg(){
+
+  currentIndex++;
+
+  if(currentIndex>=galleryImgs.length)
+    currentIndex=0;
+
+  lightboxImg.src=galleryImgs[currentIndex].src;
+
+}
+
+function prevImg(){
+
+  currentIndex--;
+
+  if(currentIndex<0)
+    currentIndex=galleryImgs.length-1;
+
+  lightboxImg.src=galleryImgs[currentIndex].src;
+
+}
+
+/* Swipe Mobile */
+
+let startX=0;
+
+lightbox.addEventListener("touchstart",e=>{
+  startX=e.touches[0].clientX;
+});
+
+lightbox.addEventListener("touchend",e=>{
+
+  let endX=e.changedTouches[0].clientX;
+
+  if(startX-endX>50) nextImg();
+  if(endX-startX>50) prevImg();
+
+});
+
+</script>
+
+</body>
+</html>
